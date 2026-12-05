@@ -1,3 +1,4 @@
+npx vercel@latest ai-gateway setup
 # Workflow Examples
 
 This directory contains different examples of how to use the Workflow DevKit.
