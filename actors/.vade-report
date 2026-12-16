@@ -1,0 +1,51 @@
+## Vercel Speed Insights Installation
+
+Successfully installed and configured Vercel Speed Insights for this Next.js project.
+
+### Changes Made
+
+**1. Package Installation**
+- Added `@vercel/speed-insights` version 2.1.1 to project dependencies
+- Used pnpm to install the package, which updated the lock file
+
+**2. Modified Files**
+
+- **app/layout.tsx**
+  - Added import statement: `import { SpeedInsights } from "@vercel/speed-insights/next";`
+  - Added `<SpeedInsights />` component at the end of the body tag in RootLayout
+  - This follows the official Vercel documentation for Next.js 13.5+ integration
+
+- **package.json**
+  - Added `@vercel/speed-insights` to dependencies
+
+- **pnpm-lock.yaml**
+  - Updated to include all new dependencies from @vercel/speed-insights package
+
+- **.gitignore**
+  - Added `/.swc` entry (build artifact from Next.js compilation)
+
+### Implementation Details
+
+Following the latest official Vercel Speed Insights quickstart documentation, I:
+
+1. Fetched the most recent installation instructions from https://vercel.com/docs/speed-insights/quickstart
+2. Identified this as a Next.js 16.4.6 project (which is > 13.5+)
+3. Used the Next.js-specific import path: `@vercel/speed-insights/next`
+4. Placed the SpeedInsights component in the root layout file (app/layout.tsx)
+5. Positioned it inside the body tag where it can track performance across all pages
+
+### Verification
+
+- ✅ Build completed successfully (pnpm build)
+- ✅ No TypeScript errors introduced
+- ✅ SpeedInsights component properly integrated into the layout
+- ✅ Lock file updated with new dependencies
+
+### Notes
+
+The Speed Insights component will automatically:
+- Collect Core Web Vitals data (LCP, FID, CLS, etc.)
+- Send performance metrics to Vercel
+- Work without any additional configuration when deployed to Vercel
+
+No environment variables or additional configuration files are needed. The integration is complete and production-ready.
